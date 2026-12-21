@@ -1,5 +1,4 @@
-// ===== Part by: SHRIKANTH (Hash Table) =====
-// Syllabus: MCAL11 Module 2 - Modulo Division hashing + Linear Probe
+
 public class CustomHashTable {
     private static final int SIZE = 500009;   // prime number, bigger than the ~370,000 words
     private String[] table = new String[SIZE];
