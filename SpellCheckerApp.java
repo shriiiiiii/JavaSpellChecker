@@ -22,18 +22,15 @@ public class SpellCheckerApp extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
-        // Load dictionary into Hash Table and Binary Search array
         hashTable = new CustomHashTable();
         String[] words = DictionaryLoader.load("words_alpha.txt", hashTable);
         corrector = new SpellCorrector(words);
 
-        // Top: Title / Current Word Status
         statusLabel = new JLabel("Start typing below...");
         statusLabel.setBorder(BorderFactory.createEmptyBorder(10, 12, 0, 12));
         statusLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
         add(statusLabel, BorderLayout.NORTH);
 
-        // Center: Text Area
         textArea = new JTextArea();
         textArea.setFont(new Font("SansSerif", Font.PLAIN, 16));
         textArea.setLineWrap(true);
@@ -43,7 +40,6 @@ public class SpellCheckerApp extends JFrame {
         textScroll.setBorder(BorderFactory.createTitledBorder("Type your text"));
         add(textScroll, BorderLayout.CENTER);
 
-        // Right: Suggestions List
         suggestionModel = new DefaultListModel<>();
         suggestionList = new JList<>(suggestionModel);
         suggestionList.setFont(new Font("SansSerif", Font.PLAIN, 14));
@@ -52,14 +48,12 @@ public class SpellCheckerApp extends JFrame {
         listScroll.setPreferredSize(new Dimension(180, 0));
         listScroll.setBorder(BorderFactory.createTitledBorder("Suggestions (Click)"));
         add(listScroll, BorderLayout.EAST);
-
-        // Bottom: Full-sentence mistake summary line
+        
         mistakeSummaryLabel = new JLabel(" ");
         mistakeSummaryLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
         mistakeSummaryLabel.setBorder(BorderFactory.createEmptyBorder(6, 12, 10, 12));
         add(mistakeSummaryLabel, BorderLayout.SOUTH);
 
-        // Click suggestion to replace the current/last word
         suggestionList.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 String selected = suggestionList.getSelectedValue();
@@ -70,11 +64,9 @@ public class SpellCheckerApp extends JFrame {
             }
         });
 
-        // Debounce Timer: triggers 600ms after user stops typing
         typingTimer = new javax.swing.Timer(600, e -> checkAllWords());
         typingTimer.setRepeats(false);
 
-        // Listen for typing changes
         textArea.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
@@ -98,7 +90,6 @@ public class SpellCheckerApp extends JFrame {
         checkCurrentWord();
     }
 
-    // Checks the last word being typed for immediate suggestions
     private void checkCurrentWord() {
         String text = textArea.getText();
         suggestionModel.clear();
@@ -123,14 +114,13 @@ public class SpellCheckerApp extends JFrame {
         } else {
             statusLabel.setForeground(new Color(180, 0, 0));
             statusLabel.setText("✗ '" + word + "' not in dictionary");
-            ArrayList<String> suggestions = corrector.getSuggestions(word, 8); // Binary Search
+            ArrayList<String> suggestions = corrector.getSuggestions(word, 8); 
             for (String s : suggestions) {
                 suggestionModel.addElement(s);
             }
         }
     }
 
-    // Scans the full text after the user stops typing and flags all mistakes
     private void checkAllWords() {
         String text = textArea.getText().trim();
         if (text.isEmpty()) {

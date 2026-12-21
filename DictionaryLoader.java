@@ -1,5 +1,4 @@
-// ===== Part by: SIDDHARTH (Dictionary Loading + Sorting) =====
-// Syllabus: MCAL11 Module 1 - Shell Sort
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -7,8 +6,6 @@ import java.util.ArrayList;
 
 public class DictionaryLoader {
 
-    // Reads the file, stores every word in the hash table,
-    // and returns all words as a sorted array (needed for Binary Search).
     public static String[] load(String fileName, CustomHashTable dictionary) {
         ArrayList<String> list = new ArrayList<>();
 
@@ -30,7 +27,6 @@ public class DictionaryLoader {
         return words;
     }
 
-    // Shell Sort: insertion sort on elements that are 'gap' apart, gap keeps shrinking to 1
     private static void shellSort(String[] a) {
         for (int gap = a.length / 2; gap > 0; gap /= 2) {
             for (int i = gap; i < a.length; i++) {
